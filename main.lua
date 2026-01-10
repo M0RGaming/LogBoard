@@ -61,35 +61,107 @@ end
 
 EVENT_MANAGER:RegisterForEvent("LogBoardActivated", EVENT_PLAYER_ACTIVATED, updateSync)
 
+
+
+local arcanaRaidTeam = {
+	["@ShoutFinder"] = true,
+	["@Spasm_OCE"] = true,
+	["@Dovhesi"] = true,
+	["@FatedBeginning"] = true,
+	["@WashedNotSloshed"] = true,
+	["@BerryBellbell"] = true,
+	["@M0R_Gaming"] = true,
+	["@JustAMist"] = true,
+	["@Prxvokedlegend"] = true,
+	["@cheadersauce"] = true,
+	["@stileanima"] = true,
+	["@Water_meIon"] = true,
+	["@Latin"] = true,
+}
+
+
+local function CheckIfInArcana()
+	local zone = GetUnitWorldPosition('player')
+	if zone ~= 1548 then return end
+	local playerName = GetUnitDisplayName("player")
+	if arcanaRaidTeam[playerName] then
+		local groupSize = GetGroupSize()
+		local peopleInGroup = 0
+		for i=1,groupSize do
+			local groupUnitName = GetUnitDisplayName(GetGroupUnitTagByIndex(i))
+			if arcanaRaidTeam[groupUnitName] then
+				peopleInGroup = peopleInGroup + 1
+			end
+		end
+		if (groupSize > 0) and ((peopleInGroup/groupSize) >= 0.75) then
+			return true
+		end
+	end
+	return false
+end
+
+
 function lb.ToggleLogging()
 	local isLogging = IsEncounterLogEnabled()
+	local vit = GetRaidReviveCountersRemaining()
 	if isLogging then
 		d("Turning encounter log off")
 		SetEncounterLogEnabled(false)
 		LogBoardToplevelText:SetText("|cFF0000You are NOT Logging|r")
-		LogBoardToplevelButton:SetText("Start Logging")
+		LogBoardToplevelButton:SetText("Start Logging ("..tostring(vit).."/36)")
 	else
 		d("Turning encounter log on")
 		SetEncounterLogEnabled(true)
 		LogBoardToplevelText:SetText("|c00FF00You are Logging|r")
-		LogBoardToplevelButton:SetText("Stop Logging")
+		LogBoardToplevelButton:SetText("Stop Logging ("..tostring(vit).."/36)")
 	end
 end
+
+
+
+
+
 
 function lb.UpdateSign()
 	local isLogging = IsEncounterLogEnabled()
+	local vit = GetRaidReviveCountersRemaining()
+	local text = ""
+	local colour = ""
 	if isLogging then
-		LogBoardToplevelText:SetText("|c00FF00You are Logging|r")
-		LogBoardToplevelButton:SetText("Stop Logging")
+		colour = "|c00FF00"
+		text = "You are Logging"
+
+		if CheckIfInArcana() then
+			local time = os.time(os.date("!*t")) - 1767424800
+			local days = math.floor(time/86400)
+			text = tostring(days).." Days have passed since the Zombie Incident"
+			LogBoardToplevelText:SetFont("$(ANTIQUE_FONT)|35|thick-outline")
+		else
+			LogBoardToplevelText:SetFont("$(ANTIQUE_FONT)|40|thick-outline")
+		end
+
+		LogBoardToplevelButton:SetText("Stop Logging ("..tostring(vit).."/36)")
 	else
-		LogBoardToplevelText:SetText("|cFF0000You are NOT Logging|r")
-		LogBoardToplevelButton:SetText("Start Logging")
+		colour = "|cFF0000"
+		text = "You are NOT Logging"
+
+		if CheckIfInArcana() then
+			local time = os.time(os.date("!*t")) - 1767424800
+			local days = math.floor(time/86400)
+			text = tostring(days).." Days have passed since the Zombie Incident"
+			LogBoardToplevelText:SetFont("$(ANTIQUE_FONT)|35|thick-outline")
+		else
+			LogBoardToplevelText:SetFont("$(ANTIQUE_FONT)|40|thick-outline")
+		end
+
+		LogBoardToplevelButton:SetText("Start Logging ("..tostring(vit).."/36)")
 	end
+	LogBoardToplevelText:SetText(""..colour..text.."|r")
 end
 
 
 
-
+SecurePostHook(SLASH_COMMANDS, "/encounterlog", lb.UpdateSign)
 
 
 

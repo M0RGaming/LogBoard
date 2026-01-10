@@ -1,7 +1,7 @@
 ## Title: |cFFD700Log Board|r
 ## APIVersion:  101047
-## Version: 1.0.1
-## AddOnVersion: 101
+## Version: 1.0.2
+## AddOnVersion: 102
 ## Description: An addon that puts up boards at the start of each trial, telling you if you are logging or not.
 ## Author: |c0DC1CF@M0R_Gaming|r
 ## SavedVariables: LogBoardVars
