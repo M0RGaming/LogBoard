@@ -108,12 +108,12 @@ function lb.ToggleLogging()
 		d("Turning encounter log off")
 		SetEncounterLogEnabled(false)
 		LogBoardToplevelText:SetText("|cFF0000You are NOT Logging|r")
-		LogBoardToplevelButton:SetText("Start Logging ("..tostring(vit).."/36)")
+		LogBoardToplevelButton:SetText("Start Logging\n("..tostring(vit).."/36)")
 	else
 		d("Turning encounter log on")
 		SetEncounterLogEnabled(true)
 		LogBoardToplevelText:SetText("|c00FF00You are Logging|r")
-		LogBoardToplevelButton:SetText("Stop Logging ("..tostring(vit).."/36)")
+		LogBoardToplevelButton:SetText("Stop Logging\n("..tostring(vit).."/36)")
 	end
 end
 
@@ -140,7 +140,7 @@ function lb.UpdateSign()
 			LogBoardToplevelText:SetFont("$(ANTIQUE_FONT)|40|thick-outline")
 		end
 
-		LogBoardToplevelButton:SetText("Stop Logging ("..tostring(vit).."/36)")
+		LogBoardToplevelButton:SetText("Stop Logging\n("..tostring(vit).."/36)")
 	else
 		colour = "|cFF0000"
 		text = "You are NOT Logging"
@@ -154,7 +154,7 @@ function lb.UpdateSign()
 			LogBoardToplevelText:SetFont("$(ANTIQUE_FONT)|40|thick-outline")
 		end
 
-		LogBoardToplevelButton:SetText("Start Logging ("..tostring(vit).."/36)")
+		LogBoardToplevelButton:SetText("Start Logging\n("..tostring(vit).."/36)")
 	end
 	LogBoardToplevelText:SetText(""..colour..text.."|r")
 end
