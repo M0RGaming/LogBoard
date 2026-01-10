@@ -104,16 +104,21 @@ end
 function lb.ToggleLogging()
 	local isLogging = IsEncounterLogEnabled()
 	local vit = GetRaidReviveCountersRemaining()
+	local totalVit = GetCurrentRaidStartingReviveCounters()
+	local vitString = ""
+	if vit and totalVit then
+		vitString = string.format("\n(%d/%d)", vit, totalVit)
+	end
 	if isLogging then
 		d("Turning encounter log off")
 		SetEncounterLogEnabled(false)
 		LogBoardToplevelText:SetText("|cFF0000You are NOT Logging|r")
-		LogBoardToplevelButton:SetText("Start Logging\n("..tostring(vit).."/36)")
+		LogBoardToplevelButton:SetText("Start Logging"..vitString)
 	else
 		d("Turning encounter log on")
 		SetEncounterLogEnabled(true)
 		LogBoardToplevelText:SetText("|c00FF00You are Logging|r")
-		LogBoardToplevelButton:SetText("Stop Logging\n("..tostring(vit).."/36)")
+		LogBoardToplevelButton:SetText("Stop Logging"..vitString)
 	end
 end
 
@@ -125,6 +130,11 @@ end
 function lb.UpdateSign()
 	local isLogging = IsEncounterLogEnabled()
 	local vit = GetRaidReviveCountersRemaining()
+	local totalVit = GetCurrentRaidStartingReviveCounters()
+	local vitString = ""
+	if vit and totalVit then
+		vitString = string.format("\n(%d/%d)", vit, totalVit)
+	end
 	local text = ""
 	local colour = ""
 	if isLogging then
@@ -140,7 +150,7 @@ function lb.UpdateSign()
 			LogBoardToplevelText:SetFont("$(ANTIQUE_FONT)|40|thick-outline")
 		end
 
-		LogBoardToplevelButton:SetText("Stop Logging\n("..tostring(vit).."/36)")
+		LogBoardToplevelButton:SetText("Stop Logging"..vitString)
 	else
 		colour = "|cFF0000"
 		text = "You are NOT Logging"
@@ -154,7 +164,7 @@ function lb.UpdateSign()
 			LogBoardToplevelText:SetFont("$(ANTIQUE_FONT)|40|thick-outline")
 		end
 
-		LogBoardToplevelButton:SetText("Start Logging\n("..tostring(vit).."/36)")
+		LogBoardToplevelButton:SetText("Start Logging"..vitString)
 	end
 	LogBoardToplevelText:SetText(""..colour..text.."|r")
 end
