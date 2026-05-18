@@ -24,6 +24,7 @@ local boardLookups = {
 	[638] = {82741, 9822, 72890, 5.45}, -- aa
 	[639] = {108271, 14978, 187756, 5.65}, -- so
 	[1000] = {77592, 61818, 99526, 5.89}, -- as
+	[1559] = {134243, 39538, 161748, 2.53}, -- oo
 }
 
 
@@ -52,7 +53,8 @@ local function updateSync()
 		local x,y,z = WorldPositionToGuiRender3DPosition(zonePositions[1], zonePositions[2]+lb.offset, zonePositions[3])
 		toplevel:SetTransformOffset(x, y, z)
 		toplevel:SetTransformRotation(0, zonePositions[4], 0)
-		lb.UpdateSign()
+		--lb.UpdateSign()
+		zo_callLater(lb.UpdateSign, 100)
 		toplevel:SetHidden(false)
 	else
 		toplevel:SetHidden(true)
@@ -248,6 +250,16 @@ function lb:Initialize()
 		}
 		local panel = LibAddonMenu2:RegisterAddonPanel(panelName, panelData)
 		LibAddonMenu2:RegisterOptionControls(panelName, optionsTable)
+	end
+
+	if GetUnitDisplayName('player') == "@M0R_Gaming" then
+		SLASH_COMMANDS['/lbgetcurrentpos'] = function()
+			local zone, x, y, z = GetUnitWorldPosition('player')
+			local heading = GetPlayerCameraHeading()
+			CHAT_SYSTEM:StartTextEntry(string.format("	[%d] = {%d, %d, %d, %.2f},", zone, x, y+350, z, heading)) --{134295, 39538, 161641, 2.66}
+			boardLookups[zone] = {x, y+350, z, heading}
+			updateSync()
+		end
 	end
 
 
